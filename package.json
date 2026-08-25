@@ -1,0 +1,27 @@
+{
+  "name": "hopebridge-ngo-donation-platform",
+  "private": true,
+  "workspaces": [
+    "frontend",
+    "backend"
+  ],
+  "scripts": {
+    "dev": "concurrently \"npm run dev -w backend\" \"npm run dev -w frontend\"",
+    "build": "npm run build -w backend && npm run build -w frontend",
+    "typecheck": "npm run typecheck -w backend && npm run typecheck -w frontend",
+    "lint": "npm run lint -w backend && npm run lint -w frontend",
+    "test": "npm run test -w backend && npm run test -w frontend",
+    "seed": "npm run seed -w backend",
+    "reset:demo": "npm run seed -w backend",
+    "audit": "npm audit --audit-level=high",
+    "scan:secrets": "node scripts/secret-scan.mjs"
+  },
+  "devDependencies": {
+    "concurrently": "latest",
+    "prettier": "^3.9.6",
+    "sharp": "^0.35.3"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
